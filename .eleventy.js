@@ -1,6 +1,7 @@
 import markdownIt from "markdown-it";
 import markdownItAnchor from "markdown-it-anchor";
 import markdownItGithubAlerts from "markdown-it-github-alerts";
+import GithubSlugger from "github-slugger";
 
 export default function (eleventyConfig) {
 	eleventyConfig.addPassthroughCopy("_assets");
@@ -24,7 +25,13 @@ export default function (eleventyConfig) {
 
 	const markdownLibrary = markdownIt({ html: true, typographer: true })
 		.use(markdownItGithubAlerts)
-		.use(markdownItAnchor, { level: [2, 3, 4] });
+		.use(markdownItAnchor, {
+			level: [2, 3, 4],
+			// A fresh instance per heading, so its own duplicate-slug suffixing
+			// never fires: markdown-it-anchor already dedupes slugs itself,
+			// and letting both do it would misalign the two counters.
+			slugify: (text) => new GithubSlugger().slug(text),
+		});
 	eleventyConfig.setLibrary("md", markdownLibrary);
 
 	// Mermaid fenced code blocks render as <pre class="mermaid"> instead of
