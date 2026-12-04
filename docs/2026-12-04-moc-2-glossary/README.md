@@ -5,11 +5,6 @@ title: MOC 2.0 glossary
 Quick lookup for terms used across MOC 2.0. For any NIST term not here, use the
 [NIST CSRC Glossary](https://csrc.nist.gov/glossary).
 
-[A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) ·
-[I](#i) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [R](#r) ·
-[S](#s) · [T](#t) · [V](#v) · [W](#w) — [Terms to avoid](#terms-to-avoid) ·
-[Where to look things up](#where-to-look-things-up)
-
 ## A
 
 ### 3PAO / C3PAO
