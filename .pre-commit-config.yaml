@@ -30,6 +30,6 @@ repos:
     hooks:
       - id: validate-frontmatter
         name: Validate document frontmatter
-        entry: node _scripts/validate-frontmatter.js
+        entry: sh -c 'npm install > /dev/null && node _scripts/validate-frontmatter.js'
         language: system
         files: ^(adrs|docs|policies|production-changes)/.*/README\.md$

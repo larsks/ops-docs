@@ -39,12 +39,13 @@ function categoryFor(file) {
 	return file.split(path.sep)[0];
 }
 
-const files =
+const files = (
 	process.argv.length > 2
 		? process.argv.slice(2)
 		: Object.keys(schemaByCategory).flatMap((category) =>
 				globSync(`${category}/**/*.md`),
-			);
+			)
+).filter((file) => path.basename(file) === "README.md");
 let hasErrors = false;
 
 for (const file of files) {
