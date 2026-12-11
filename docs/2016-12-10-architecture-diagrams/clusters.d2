@@ -1,0 +1,64 @@
+vars: {
+  d2-config: {
+    layout-engine: tala
+  }
+}
+
+grid-columns: 2
+
+mghpcc: "MGHPCC" {
+  env: "Environments" {
+    oac: "Open Accelerator" {
+      description: |md
+        ## Open Accelerator
+
+        Open science environment.
+
+        [Details](oac-environment.svg)
+      | {
+        shape: text
+      }
+    }
+
+    se: "Secure Enclave" {
+      description: |md
+        ## Secure Enclave
+
+        NIST-compliant environment.
+
+        [Details](se-environment.svg)
+      | {
+        shape: text
+      }
+    }
+  }
+
+  clusters: "Individual clusters" {
+    moc_infra: "moc-infra" {
+      description: |md
+        ## moc-infra
+
+        Internal (MGHPCC) service cluster.
+
+        [Details](moc-infra.svg)
+      | {
+        shape: text
+      }
+    }
+  }
+}
+
+aws: "AWS" {
+  moc_services: "moc-services" {
+    description: |md
+      ## moc-services
+
+      Identity and other services running in\
+      Amazon EKS cluster.
+
+      [Details](moc-services.svg)
+    | {
+      shape: text
+    }
+  }
+}

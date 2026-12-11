@@ -1,0 +1,82 @@
+vars: {
+  d2-config: {
+    layout-engine: tala
+  }
+}
+
+direction: down
+
+moc_services: "moc-services EKS cluster" {
+  keycloak_services: "Keycloak and supporting services" {
+    keycloak: "Keycloak" {
+      grid-columns: 1
+      desciption: |md
+        ## Keycloak
+
+        Identity provider. Holds users and groups,\
+        provides OIDC endpoint used by OpenShift\
+        clusters for authentication.
+      | {
+        shape: text
+      }
+    }
+
+    ldap: "LDAP server" {
+      grid-columns: 1
+      description: |md
+        ## 389ds
+
+        LDAP server. Holds administrative accounts and\
+        makes them available to Keycloak (in the\
+        `moc-admin` realm) and to hosts/network devices/etc.
+      | {
+        shape: text
+      }
+
+      shape: rectangle
+    }
+
+    postgres: "Postgres" {
+      grid-columns: 1
+      description: |md
+        ## Postgres
+
+        Database server. Stores Keycloak data.
+      | {
+        shape: text
+      }
+    }
+
+    keycloak -- postgres
+    keycloak -- ldap
+  }
+
+  argocd: "ArgoCD" {
+    grid-columns: 1
+    description: |md
+      ## ArgoCD
+
+      GitOps engine. Monitors manifests in a\
+      git repository and reconciles the\
+      cluster to maintain desired state.
+    | {
+      shape: text
+    }
+  }
+  argocd -- keycloak_services
+}
+
+moc_pub: "MOC Public services" {
+  openshift: "OpenShift clusters" {}
+}
+
+moc_int: "MOC Internal networks" {
+  linux: "Linux hosts" {}
+  switches: "Network switches"
+  firewalls: "Network firewalls"
+}
+
+moc_pub.openshift -- moc_services.keycloak_services.keycloak
+moc_int.linux -- moc_services.keycloak_services.ldap
+moc_int.switches -- moc_services.keycloak_services.ldap
+moc_int.firewalls -- moc_services.keycloak_services.ldap
