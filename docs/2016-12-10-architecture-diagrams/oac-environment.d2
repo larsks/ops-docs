@@ -1,0 +1,82 @@
+vars: {
+  d2-config: {
+    layout-engine: tala
+  }
+}
+
+...@classes
+
+oac: "Open Accelerator" {
+  grid-columns: 2
+  prod: "Production" {
+    oac_prod_hub: {
+      class: hub
+      description: |md
+        - [API](https://api.infra.oac.ocp.massopen.cloud:6443)
+        - [Console](https://console-openshift-console.apps.infra.oac.ocp.massopen.cloud)
+      | {shape: text}
+    }
+    oac_prod_workload0: {
+      class: baremetal
+      description: |md
+        - [API](https://api-external-oac-prod-workload0.hcp.oac.massopen.cloud:6443)
+        - [Console](https://console-openshift-console.apps.oac-prod-workload0.hcp.oac.massopen.cloud)
+      | {shape: text}
+    }
+
+    oac_prod_hub -- oac_prod_workload0
+  }
+  dev: "Development" {
+    oac_dev_hub: {
+      class: hub
+      description: |md
+        - [API](https://api.infra.oac.int.massopen.cloud:6443)
+        - [Console](https://console-openshift-console.apps.infra.oac.int.massopen.cloud)
+      | {shape: text}
+    }
+    oac_dev_workload0: {
+      class: baremetal
+      description: |md
+        - [API]()
+        - [Console]()
+      | {shape: text}
+    }
+    oac_dev_workload1: {
+      class: baremetal
+      description: |md
+        Runs OpenShift Virtualization.\
+        Hosts virtual worker nodes for\
+        oac-dev-workload2.
+        - [API]()
+        - [Console]()
+      | {shape: text}
+    }
+    oac_dev_workload2: {
+      class: virt
+      description: |md
+        This is a virtual hosted cluster.
+          - [API]()
+          - [Console]()
+      | {shape: text}
+    }
+
+    oac_dev_hub -- oac_dev_workload0
+    oac_dev_hub -- oac_dev_workload1
+    oac_dev_hub -- oac_dev_workload2
+    oac_dev_workload1 -- oac_dev_workload2: "virtual machines" {
+      style.stroke-dash: 3
+    }
+  }
+
+  infra: "Infrastructure services" {
+    oac_gw: "OAC Bastion Host" {
+      description: |md
+        `gw.oac.int.massopen.cloud`
+
+        Used primarily to support\
+        net booting machines during\
+        cluster install.
+      | {shape: text}
+    }
+  }
+}

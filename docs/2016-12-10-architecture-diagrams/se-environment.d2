@@ -1,0 +1,50 @@
+vars: {
+  d2-config: {
+    layout-engine: tala
+  }
+}
+
+...@classes
+
+se: "Secure Enclave" {
+  grid-columns: 2
+  prod: "Production" {
+    se_prod_hub: {
+      class: hub
+      description: |md
+        - [API](https://api.hub.se.massopen.cloud:6443)
+        - [Console]()
+      | {shape: text}
+    }
+    se_prod_workload0: {
+      class: baremetal
+      description: |md
+        - [API](https://api-internal-se-staging-workload0.hcp-int.hub.se.massopen.cloud:6443)
+        - [Console]()
+      | {shape: text}
+    }
+
+    se_staging_workload0: {
+      class: baremetal
+      description: |md
+        - [API]()
+        - [Console]()
+      | {shape: text}
+    }
+
+    se_prod_hub -- se_staging_workload0
+    se_prod_hub -- se_prod_workload0
+  }
+
+  dev: "Development" {}
+
+  infra: "Infrastructure services" {
+    se_core: {
+      class: baremetal
+      description: |md
+        - [API](https://api.core.se.massopen.cloud:6443)
+        - [Console]()
+      | {shape: text}
+    }
+  }
+}
